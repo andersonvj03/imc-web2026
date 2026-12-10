@@ -1,0 +1,89 @@
+/*
+ * Tokens de diseño — dirección "editorial clínico cálido".
+ * Contrastes verificados (WCAG 2.2 AA): texto ≥ 4,5:1 sobre --color-superficie en ambos temas.
+ */
+:root {
+  color-scheme: light;
+
+  /* Color */
+  --color-fondo: #f6f1e9;
+  --color-superficie: #fffdf8;
+  --color-tinta: #1d2a2e;
+  --color-tinta-suave: #4b5a5e;
+  --color-linea: #e2d9cb;
+  --color-acento: #b3472a;
+  --color-acento-tinta: #ffffff;
+  --color-acento-suave: #f3dfd3;
+  --color-error: #a3271c;
+  --color-foco: #1d2a2e;
+
+  /* Categorías OMS */
+  --cat-bajo-peso: #2f6f96;
+  --cat-normal: #2f7d4b;
+  --cat-sobrepeso: #9a6a0f;
+  --cat-obesidad-1: #b4561f;
+  --cat-obesidad-2: #a83a2a;
+  --cat-obesidad-3: #7f2535;
+
+  /* Tipografía */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-texto: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --texto-s: 0.875rem;
+  --texto-m: 1rem;
+  --texto-l: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+  --texto-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --texto-xxl: clamp(2.5rem, 1.6rem + 4vw, 4.25rem);
+  --texto-cifra: clamp(4.5rem, 3rem + 8vw, 7rem);
+
+  /* Espaciado (escala de 4 px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Forma */
+  --radius-s: 0.375rem;
+  --radius-m: 0.75rem;
+  --radius-l: 1.25rem;
+  --sombra: 0 1px 0 rgb(29 42 46 / 4%), 0 12px 32px -12px rgb(29 42 46 / 18%);
+
+  /* Movimiento */
+  --duracion: 450ms;
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --color-fondo: #141a1c;
+    --color-superficie: #1c2427;
+    --color-tinta: #ece6dc;
+    --color-tinta-suave: #a9b4b3;
+    --color-linea: #2f3a3d;
+    --color-acento: #e8916f;
+    --color-acento-tinta: #141a1c;
+    --color-acento-suave: #3a2a24;
+    --color-error: #f29a8c;
+    --color-foco: #ece6dc;
+
+    --cat-bajo-peso: #7db6da;
+    --cat-normal: #7cc493;
+    --cat-sobrepeso: #e2b65a;
+    --cat-obesidad-1: #eb9a63;
+    --cat-obesidad-2: #ec8574;
+    --cat-obesidad-3: #e7889a;
+
+    --sombra: 0 1px 0 rgb(0 0 0 / 30%), 0 16px 40px -16px rgb(0 0 0 / 60%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duracion: 0ms;
+  }
+}

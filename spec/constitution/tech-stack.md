@@ -70,8 +70,8 @@ Cómo está construido **imc-web** y las reglas que todo el código debe respeta
 Dirección estética (según la skill **frontend-design**): **"editorial clínico cálido"** — aspecto de revista de salud cuidada, no de plantilla genérica. Fondo papel cálido, tinta profunda, un acento con carácter y colores de categoría como único elemento cromático fuerte.
 
 - **Tokens** (en `src/styles/tokens.css`):
-  - `--color-fondo: #f6f1e9` (papel), `--color-superficie: #fffdf8`, `--color-tinta: #1d2a2e`, `--color-tinta-suave: #4b5a5e`, `--color-acento: #c2512f` (terracota).
-  - Categorías: `--cat-bajo-peso: #3d7ea6`, `--cat-normal: #3f8f5a`, `--cat-sobrepeso: #d19a2a`, `--cat-obesidad-1: #d9702f`, `--cat-obesidad-2: #c2412f`, `--cat-obesidad-3: #8e2a3a`.
+  - `--color-fondo: #f6f1e9` (papel), `--color-superficie: #fffdf8`, `--color-tinta: #1d2a2e`, `--color-tinta-suave: #4b5a5e`, `--color-acento: #b3472a` (terracota).
+  - Categorías (claro, ≥ 4,5:1 sobre la superficie): `--cat-bajo-peso: #2f6f96`, `--cat-normal: #2f7d4b`, `--cat-sobrepeso: #9a6a0f`, `--cat-obesidad-1: #b4561f`, `--cat-obesidad-2: #a83a2a`, `--cat-obesidad-3: #7f2535`. El modo oscuro usa variantes claras definidas en `src/styles/tokens.css`.
   - Espaciado en escala de 4 px (`--space-1` … `--space-8`), radios `--radius-s/m/l`.
   - Modo oscuro con `prefers-color-scheme: dark` redefiniendo los mismos tokens.
 - **Tipografías:** display **Fraunces** (serif variable, títulos y cifra del IMC) + texto **Instrument Sans**. Prohibido Inter/Roboto/Arial como fuente principal. Cargadas con `font-display: swap` y subset latino.

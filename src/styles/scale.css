@@ -1,0 +1,85 @@
+/* Escala de categorías con marcador. El color nunca va solo: hay valor, etiqueta y cortes numéricos. */
+.escala {
+  --posicion: 0%;
+  padding-block: var(--space-6) var(--space-2);
+}
+
+.escala-pista {
+  position: relative;
+}
+
+.escala-barra {
+  display: flex;
+  gap: 2px;
+  height: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.escala-tramo {
+  flex: var(--peso) 1 0;
+  background: var(--cat);
+  opacity: 0.35;
+  transition: opacity var(--duracion) var(--curva);
+}
+
+.escala-tramo:first-child {
+  border-radius: 999px 0 0 999px;
+}
+
+.escala-tramo:last-child {
+  border-radius: 0 999px 999px 0;
+}
+
+.escala-tramo[data-activo] {
+  opacity: 1;
+}
+
+.escala-marcador {
+  position: absolute;
+  bottom: 100%;
+  /* Margen en los extremos para que la etiqueta del valor no se salga de la tarjeta. */
+  left: clamp(1.25rem, var(--posicion), calc(100% - 1.25rem));
+  display: grid;
+  justify-items: center;
+  transform: translateX(-50%);
+  transition: left var(--duracion) var(--curva);
+}
+
+.escala-marcador::after {
+  content: '';
+  width: 2px;
+  height: 1.6rem;
+  margin-block-end: -1.2rem;
+  background: var(--color-tinta);
+  border-radius: 2px;
+}
+
+.escala-valor {
+  padding: 0 var(--space-2);
+  background: var(--color-tinta);
+  border-radius: var(--radius-s);
+  color: var(--color-superficie);
+  font-size: var(--texto-s);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.escala-cortes {
+  position: relative;
+  height: 1.5rem;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-tinta-suave);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.escala-cortes li {
+  position: absolute;
+  left: var(--x);
+  transform: translateX(-50%);
+}
