@@ -139,6 +139,239 @@
           </p>
         </section>
       </div>
+
+      <div class="guia">
+        <nav class="indice" aria-label="En esta guía">
+          <p class="indice-titulo">En esta guía</p>
+          <ol>
+            <li><a href="#que-es">¿Qué es el IMC?</a></li>
+            <li><a href="#formula">Cómo se calcula</a></li>
+            <li><a href="#categorias">Categorías de la OMS</a></li>
+            <li><a href="#limitaciones">Limitaciones</a></li>
+            <li><a href="#faq">Preguntas frecuentes</a></li>
+            <li><a href="#fuentes">Fuentes</a></li>
+          </ol>
+        </nav>
+
+        <div class="guia-contenido">
+          <section id="que-es" class="seccion" tabindex="-1" aria-labelledby="que-es-titulo">
+            <h2 id="que-es-titulo"><span class="seccion-num">01</span> ¿Qué es el IMC?</h2>
+            <p>
+              El <strong>índice de masa corporal (IMC)</strong> relaciona el peso de una persona con
+              su estatura. Es la medida que la Organización Mundial de la Salud (OMS) utiliza para
+              definir el sobrepeso y la obesidad en la población adulta.
+            </p>
+            <p>
+              Es útil porque es sencillo, gratuito y comparable entre personas y países. Por eso se
+              usa como <strong>primer cribado</strong> y en estudios de población. Pero el IMC no
+              mide la grasa corporal ni dónde se acumula, así que por sí solo no permite valorar la
+              salud de una persona concreta.
+            </p>
+          </section>
+
+          <section id="formula" class="seccion" tabindex="-1" aria-labelledby="formula-titulo">
+            <h2 id="formula-titulo"><span class="seccion-num">02</span> Cómo se calcula</h2>
+            <p>Se divide el peso en kilogramos entre la altura en metros elevada al cuadrado:</p>
+            <p
+              class="formula"
+              aria-label="IMC igual a peso en kilogramos dividido entre altura en metros al cuadrado"
+            >
+              <span>IMC</span> = <span>peso (kg)</span> ÷ <span>altura (m)²</span>
+            </p>
+            <div class="ejemplo">
+              <p class="ejemplo-titulo">Ejemplo: 70 kg y 175 cm</p>
+              <ol>
+                <li>La altura en metros es 1,75 m.</li>
+                <li>Al cuadrado: 1,75 × 1,75 = 3,0625 m².</li>
+                <li>Se divide el peso: 70 ÷ 3,0625 = 22,86.</li>
+                <li>Redondeado a un decimal: <strong>IMC 22,9</strong>, peso normal.</li>
+              </ol>
+            </div>
+          </section>
+
+          <section
+            id="categorias"
+            class="seccion"
+            tabindex="-1"
+            aria-labelledby="categorias-titulo"
+          >
+            <h2 id="categorias-titulo"><span class="seccion-num">03</span> Categorías de la OMS</h2>
+            <p>
+              Para personas adultas, la OMS considera sobrepeso un IMC igual o superior a 25 y
+              obesidad un IMC igual o superior a 30. La obesidad se divide a su vez en tres grados.
+            </p>
+            <table class="tabla-categorias">
+              <caption>
+                Clasificación del IMC en personas adultas (18 años o más)
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Categoría</th>
+                  <th scope="col">IMC (kg/m²)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-categoria="bajo-peso">
+                  <th scope="row">Bajo peso</th>
+                  <td>Menos de 18,5</td>
+                </tr>
+                <tr data-categoria="normal">
+                  <th scope="row">Peso normal</th>
+                  <td>18,5 – 24,9</td>
+                </tr>
+                <tr data-categoria="sobrepeso">
+                  <th scope="row">Sobrepeso</th>
+                  <td>25,0 – 29,9</td>
+                </tr>
+                <tr data-categoria="obesidad-1">
+                  <th scope="row">Obesidad grado I</th>
+                  <td>30,0 – 34,9</td>
+                </tr>
+                <tr data-categoria="obesidad-2">
+                  <th scope="row">Obesidad grado II</th>
+                  <td>35,0 – 39,9</td>
+                </tr>
+                <tr data-categoria="obesidad-3">
+                  <th scope="row">Obesidad grado III</th>
+                  <td>40,0 o más</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section
+            id="limitaciones"
+            class="seccion"
+            tabindex="-1"
+            aria-labelledby="limitaciones-titulo"
+          >
+            <h2 id="limitaciones-titulo">
+              <span class="seccion-num">04</span> Limitaciones del IMC
+            </h2>
+            <p>
+              El IMC es una estimación. En algunos grupos puede dar una imagen incompleta o
+              engañosa:
+            </p>
+            <ul class="limitaciones">
+              <li>
+                <strong>Mucha masa muscular.</strong> El músculo pesa más que la grasa, así que
+                personas deportistas o muy musculadas pueden tener un IMC alto sin exceso de grasa.
+              </li>
+              <li>
+                <strong>Personas mayores.</strong> Con la edad se pierde músculo: un IMC normal
+                puede ocultar poca masa muscular, y los rangos saludables pueden ser distintos a
+                partir de los 65 años.
+              </li>
+              <li>
+                <strong>Embarazo.</strong> El peso aumenta de forma esperada durante la gestación;
+                el seguimiento se hace a partir del peso previo al embarazo.
+              </li>
+              <li>
+                <strong>Diferencias entre poblaciones.</strong> Un mismo IMC no implica el mismo
+                riesgo en todas las poblaciones; la OMS ha señalado, por ejemplo, que en poblaciones
+                asiáticas el riesgo aumenta con valores más bajos.
+              </li>
+              <li>
+                <strong>Menores de 18 años.</strong> En niños y adolescentes no se usan estas
+                categorías, sino tablas de crecimiento por edad y sexo. Esta calculadora es solo
+                para personas adultas.
+              </li>
+            </ul>
+          </section>
+
+          <section id="faq" class="seccion" tabindex="-1" aria-labelledby="faq-titulo">
+            <h2 id="faq-titulo"><span class="seccion-num">05</span> Preguntas frecuentes</h2>
+            <div class="faq">
+              <details>
+                <summary><h3>¿Es fiable el IMC?</h3></summary>
+                <p>
+                  Es fiable como indicador general y para comparar grupos de población. Para una
+                  persona concreta es solo un punto de partida: no distingue entre grasa y músculo
+                  ni indica cómo se distribuye la grasa.
+                </p>
+              </details>
+              <details>
+                <summary><h3>¿Sirve para niños y adolescentes?</h3></summary>
+                <p>
+                  No con estas categorías. Entre los 5 y los 19 años la OMS usa tablas de referencia
+                  de crecimiento que tienen en cuenta la edad y el sexo.
+                </p>
+              </details>
+              <details>
+                <summary><h3>Hago mucho deporte y mi IMC sale alto, ¿es normal?</h3></summary>
+                <p>
+                  Puede serlo. Si tienes mucha masa muscular, el IMC tiende a sobrestimar la grasa
+                  corporal. Otras mediciones, valoradas por un profesional, darán una imagen más
+                  completa.
+                </p>
+              </details>
+              <details>
+                <summary><h3>¿Por qué otra calculadora me da un valor algo distinto?</h3></summary>
+                <p>
+                  Suele deberse al redondeo o a las unidades. Aquí el IMC se redondea a un decimal y
+                  la categoría se asigna sobre ese valor redondeado, para que lo que ves y la
+                  categoría coincidan siempre.
+                </p>
+              </details>
+              <details>
+                <summary><h3>Mi resultado está fuera del rango normal, ¿qué hago?</h3></summary>
+                <p>
+                  El IMC no es un diagnóstico. Si tu resultado te preocupa, lo adecuado es
+                  comentarlo con un profesional de la salud, que podrá valorar tu caso con otras
+                  pruebas y tu historia clínica.
+                </p>
+              </details>
+              <details>
+                <summary><h3>¿Guardáis mis datos?</h3></summary>
+                <p>
+                  No. El cálculo se hace en tu navegador: el peso y la altura no se envían a ningún
+                  servidor ni se guardan en tu dispositivo.
+                </p>
+              </details>
+            </div>
+          </section>
+
+          <section id="fuentes" class="seccion" tabindex="-1" aria-labelledby="fuentes-titulo">
+            <h2 id="fuentes-titulo"><span class="seccion-num">06</span> Fuentes</h2>
+            <ul class="fuentes">
+              <li>
+                <a href="https://www.who.int/es/news-room/fact-sheets/detail/obesity-and-overweight"
+                  >Obesidad y sobrepeso</a
+                >
+                — Organización Mundial de la Salud (nota descriptiva).
+              </li>
+              <li>
+                <a href="https://www.who.int/tools/growth-reference-data-for-5to19-years"
+                  >Growth reference data for 5–19 years</a
+                >
+                — Organización Mundial de la Salud (en inglés).
+              </li>
+              <li>
+                <a href="https://medlineplus.gov/spanish/ency/article/007196.htm"
+                  >Índice de masa corporal</a
+                >
+                — MedlinePlus, Biblioteca Nacional de Medicina de EE. UU.
+              </li>
+              <li>
+                <a href="https://medlineplus.gov/spanish/ency/patientinstructions/000603.htm"
+                  >Manejo del aumento de peso durante el embarazo</a
+                >
+                — MedlinePlus.
+              </li>
+              <li>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/14726171/"
+                  >Appropriate body-mass index for Asian populations</a
+                >
+                — Consulta de expertos de la OMS, <cite>The Lancet</cite>, 2004 (en inglés).
+              </li>
+            </ul>
+            <p class="aviso-legal">
+              Este contenido es informativo y no sustituye el consejo, diagnóstico ni tratamiento de
+              un profesional de la salud.
+            </p>
+          </section>
+        </div>
+      </div>
     </main>
 
     <footer class="site-footer">

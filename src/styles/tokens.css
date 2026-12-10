@@ -87,3 +87,23 @@
     --duracion: 0ms;
   }
 }
+
+/* Color de categoría disponible como --cat en cualquier elemento con data-categoria. */
+[data-categoria='bajo-peso'] {
+  --cat: var(--cat-bajo-peso);
+}
+[data-categoria='normal'] {
+  --cat: var(--cat-normal);
+}
+[data-categoria='sobrepeso'] {
+  --cat: var(--cat-sobrepeso);
+}
+[data-categoria='obesidad-1'] {
+  --cat: var(--cat-obesidad-1);
+}
+[data-categoria='obesidad-2'] {
+  --cat: var(--cat-obesidad-2);
+}
+[data-categoria='obesidad-3'] {
+  --cat: var(--cat-obesidad-3);
+}

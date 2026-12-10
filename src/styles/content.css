@@ -1,0 +1,316 @@
+/* Contenido informativo: índice, secciones editoriales, tabla, FAQ y fuentes. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.guia {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-6) var(--space-8);
+  border-top: 1px solid var(--color-linea);
+}
+
+@media (min-width: 64rem) {
+  .guia {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: var(--space-8);
+    padding-block-start: var(--space-7);
+  }
+}
+
+/* Índice */
+.indice {
+  align-self: start;
+  font-size: var(--texto-s);
+}
+
+@media (min-width: 64rem) {
+  .indice {
+    position: sticky;
+    top: var(--space-6);
+  }
+}
+
+.indice-titulo {
+  margin-block-end: var(--space-2);
+  color: var(--color-tinta-suave);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.indice ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: indice;
+}
+
+@media (min-width: 64rem) {
+  .indice ol {
+    flex-direction: column;
+    gap: 0;
+    border-left: 1px solid var(--color-linea);
+  }
+}
+
+.indice li {
+  counter-increment: indice;
+}
+
+.indice a {
+  display: block;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-linea);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.indice a::before {
+  content: counter(indice, decimal-leading-zero) ' ';
+  color: var(--color-acento);
+  font-variant-numeric: tabular-nums;
+}
+
+.indice a:hover {
+  border-color: var(--color-tinta-suave);
+}
+
+@media (min-width: 64rem) {
+  .indice a {
+    margin-inline-start: -1px;
+    padding: var(--space-2) var(--space-4);
+    border: 0;
+    border-left: 2px solid transparent;
+    border-radius: 0;
+  }
+
+  .indice a:hover {
+    border-left-color: var(--color-acento);
+  }
+}
+
+/* Secciones */
+.guia-contenido {
+  display: grid;
+  gap: var(--space-7);
+  max-width: 68ch;
+}
+
+.seccion {
+  display: grid;
+  gap: var(--space-4);
+  scroll-margin-top: var(--space-5);
+}
+
+.seccion:focus {
+  outline: none;
+}
+
+.seccion:focus-visible h2 {
+  text-decoration: underline;
+  text-decoration-color: var(--color-acento);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.seccion h2 {
+  font-size: var(--texto-xl);
+}
+
+.seccion-num {
+  display: block;
+  margin-block-end: var(--space-1);
+  color: var(--color-acento);
+  font-family: var(--font-texto);
+  font-size: var(--texto-s);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* Fórmula y ejemplo */
+.formula {
+  padding: var(--space-5);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-l);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 1.5vw, 1.875rem);
+  font-variation-settings: 'opsz' 72;
+  text-align: center;
+}
+
+.formula span:first-child {
+  color: var(--color-acento);
+  font-weight: 600;
+}
+
+.ejemplo {
+  padding: var(--space-4) var(--space-5);
+  border-left: 3px solid var(--color-acento);
+  background: var(--color-acento-suave);
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+}
+
+.ejemplo-titulo {
+  font-weight: 600;
+}
+
+.ejemplo ol {
+  margin: var(--space-2) 0 0;
+  padding-inline-start: var(--space-5);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tabla de categorías */
+.tabla-categorias {
+  width: 100%;
+  /* `separate` permite redondear el borde sin `overflow: hidden`, que recortaría el caption. */
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-l);
+}
+
+.tabla-categorias caption {
+  padding-block-end: var(--space-2);
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-s);
+  text-align: start;
+}
+
+.tabla-categorias th,
+.tabla-categorias td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-linea);
+  text-align: start;
+}
+
+.tabla-categorias thead th {
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-s);
+  font-weight: 600;
+}
+
+.tabla-categorias tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.tabla-categorias tbody th {
+  font-weight: 600;
+}
+
+.tabla-categorias tbody th::before {
+  content: '';
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-inline-end: var(--space-2);
+  background: var(--cat);
+  border-radius: 50%;
+}
+
+.tabla-categorias td {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Limitaciones */
+.limitaciones {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.limitaciones li {
+  padding: var(--space-4);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-m);
+}
+
+.limitaciones strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--texto-l);
+  font-weight: 560;
+}
+
+/* FAQ */
+.faq {
+  border-top: 1px solid var(--color-linea);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: '+' / '';
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--color-linea);
+  border-radius: 50%;
+  color: var(--color-acento);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.faq details[open] summary::after {
+  content: '−' / '';
+}
+
+.faq h3 {
+  font-family: var(--font-texto);
+  font-size: var(--texto-m);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.faq details p {
+  padding-block-end: var(--space-4);
+  color: var(--color-tinta-suave);
+}
+
+/* Fuentes */
+.fuentes {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+}
+
+.aviso-legal {
+  padding: var(--space-4);
+  background: var(--color-superficie);
+  border: 1px dashed var(--color-linea);
+  border-radius: var(--radius-m);
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-s);
+}

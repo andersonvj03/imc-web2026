@@ -1,6 +1,6 @@
 # 003 · Contenido informativo
 
-**Estado:** propuesta
+**Estado:** implementado ✅
 
 ## Qué hace
 
@@ -20,13 +20,13 @@ La misión es que el usuario **entienda** su resultado, no solo que lo obtenga. 
 
 ## Criterios de aceptación
 
-- [ ] Las 7 secciones existen con encabezados jerárquicos correctos (un solo `h1`, secciones `h2`).
-- [ ] Índice/navegación interna con enlaces ancla que mueven el foco a la sección.
-- [ ] La tabla de categorías es una `<table>` con `<caption>` y `<th scope>`, y sus rangos coinciden exactamente con `src/content/categorias.ts`.
-- [ ] La FAQ usa `<details>/<summary>` y funciona sin JavaScript.
-- [ ] Cada afirmación sanitaria relevante tiene una fuente enlazada (OMS como mínimo).
-- [ ] Textos en español neutro, frases cortas, legibles (ancho máximo 68ch).
-- [ ] Ningún texto da recomendaciones médicas o nutricionales personalizadas.
+- [x] Las 7 secciones existen con encabezados jerárquicos correctos (un solo `h1`, secciones `h2`).
+- [x] Índice/navegación interna con enlaces ancla que mueven el foco a la sección.
+- [x] La tabla de categorías es una `<table>` con `<caption>` y `<th scope>`, y sus rangos coinciden exactamente con `src/content/categorias.ts`.
+- [x] La FAQ usa `<details>/<summary>` y funciona sin JavaScript.
+- [x] Cada afirmación sanitaria relevante tiene una fuente enlazada (OMS como mínimo).
+- [x] Textos en español neutro, frases cortas, legibles (ancho máximo 68ch).
+- [x] Ningún texto da recomendaciones médicas o nutricionales personalizadas.
 
 ## Fuera de alcance
 
