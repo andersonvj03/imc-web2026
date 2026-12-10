@@ -10,4 +10,4 @@
 - [x] Inicializar git, enlazar `origin` y hacer push a `main`.
 - [x] Validar contra los criterios de aceptación de `spec.md`.
 - [x] Mover la feature a "Hecho" en `../../constitution/roadmap.md`.
-- [ ] (Manual, propietario) Activar GitHub Pages: _Settings → Pages → Source: GitHub Actions_.
+- [x] Activar GitHub Pages (origen: GitHub Actions) — activado vía `gh api`; sitio en línea.

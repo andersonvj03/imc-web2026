@@ -26,4 +26,5 @@ Scaffold manual equivalente a la plantilla `vanilla-ts` de Vite (sin framework),
 ## Riesgos
 
 - **Versiones muy nuevas (TS 7, ESLint 10) con incompatibilidades entre plugins** — fijar versiones en `package-lock.json` y validar con `npm run lint` + `build` antes del push.
-- **GitHub Pages no activado** — requiere ir a _Settings → Pages → Source: GitHub Actions_ una vez (paso manual del propietario).
+- **GitHub Pages no activado** — resuelto: activado con origen GitHub Actions.
+- **Artefacto no encontrado al desplegar en el mismo job** — resuelto separando `build` y `deploy` en dos jobs.
