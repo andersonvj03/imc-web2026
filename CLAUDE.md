@@ -30,7 +30,7 @@ Página web informativa en español sobre el índice de masa corporal (IMC), con
 - `src/styles/` — `tokens.css`, `base.css` y CSS por componente
 - `public/` — favicon e imágenes servidas tal cual
 - `spec/` — documentación SDD: constitución y features
-- `.github/workflows/` — CI (lint, test, build) y despliegue a Pages
+- `.github/workflows/` — CI (lint, test, build), despliegue a Pages y Lighthouse (umbral 0,95 en las 4 categorías; config en `lighthouserc.json`)
 
 ## Convenciones
 

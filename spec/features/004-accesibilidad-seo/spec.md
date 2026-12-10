@@ -1,6 +1,6 @@
 # 004 · Accesibilidad, SEO y rendimiento
 
-**Estado:** propuesta
+**Estado:** implementado ✅
 
 ## Qué hace
 
@@ -12,14 +12,15 @@ Un proyecto de portafolio se juzga también por su calidad técnica visible (Lig
 
 ## Criterios de aceptación
 
-- [ ] Lighthouse (móvil) ≥ 95 en Rendimiento, Accesibilidad, Buenas prácticas y SEO.
-- [ ] 0 errores en axe DevTools.
-- [ ] `<title>`, `meta description`, `lang="es"`, canonical, Open Graph y Twitter Card con imagen 1200×630.
-- [ ] Datos estructurados JSON-LD (`WebPage` / `MedicalWebPage` con aviso).
-- [ ] Favicon SVG + `apple-touch-icon`.
-- [ ] Enlace "Saltar al contenido" visible al recibir foco.
-- [ ] Navegable al 200 % de zoom y con `prefers-reduced-motion` respetado.
-- [ ] Peso total de la página < 150 KB comprimida (sin contar fuentes) y fuentes con `font-display: swap`.
+- [x] Lighthouse (móvil) ≥ 95 en Rendimiento, Accesibilidad, Buenas prácticas y SEO.
+- [x] 0 errores en axe DevTools.
+- [x] `<title>`, `meta description`, `lang="es"`, canonical, Open Graph y Twitter Card con imagen 1200×630.
+- [x] Datos estructurados JSON-LD (`WebPage` / `MedicalWebPage` con aviso).
+- [x] Favicon SVG + `apple-touch-icon`.
+- [x] Enlace "Saltar al contenido" visible al recibir foco.
+- [x] Navegable al 200 % de zoom y con `prefers-reduced-motion` respetado.
+- [x] Límite de IMC verosímil (8–100): combinaciones imposibles de peso y altura muestran un error común y marcan ambos campos.
+- [x] Peso total de la página < 150 KB comprimida (sin contar fuentes) y fuentes con `font-display: swap`.
 
 ## Fuera de alcance
 
