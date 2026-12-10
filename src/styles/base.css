@@ -1,0 +1,42 @@
+/* Estilos base mínimos. Los tokens completos llegan en la feature 002 (tokens.css). */
+:root {
+  --color-fondo: #f6f1e9;
+  --color-tinta: #1d2a2e;
+  --color-acento: #c2512f;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fondo: #161d1f;
+    --color-tinta: #ece6dc;
+    --color-acento: #e07a56;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  background: var(--color-fondo);
+  color: var(--color-tinta);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+main,
+.site-header,
+.site-footer {
+  max-width: 68ch;
+  margin-inline: auto;
+}
+
+.site-brand {
+  font-weight: 700;
+  color: var(--color-acento);
+}
