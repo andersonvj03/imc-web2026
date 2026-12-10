@@ -5,6 +5,7 @@ import {
   clasificarImc,
   evaluar,
   formatearDecimal,
+  MENSAJE_COMBINACION,
   parsearNumero,
   posicionEnEscala,
   rangoSaludable,
@@ -140,6 +141,25 @@ describe('evaluar', () => {
 
   it('devuelve los errores de validación sin calcular', () => {
     expect(evaluar({ peso: '', altura: '175' }).ok).toBe(false);
+  });
+
+  it.each([
+    ['2', '250', 'IMC 0,3'],
+    ['400', '120', 'IMC 277,8'],
+    ['5,7', '85', 'IMC 7,9'],
+    ['72,3', '85', 'IMC 100,1'],
+  ])('rechaza combinaciones inverosímiles (%s kg, %s cm → %s)', (peso, altura) => {
+    expect(evaluar({ peso, altura })).toEqual({
+      ok: false,
+      error: [{ campo: 'combinacion', mensaje: MENSAJE_COMBINACION }],
+    });
+  });
+
+  it.each([
+    ['5,8', '85'], // IMC 8,0
+    ['72,2', '85'], // IMC 99,9
+  ])('acepta los extremos verosímiles (%s kg, %s cm)', (peso, altura) => {
+    expect(evaluar({ peso, altura }).ok).toBe(true);
   });
 });
 

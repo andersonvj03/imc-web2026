@@ -68,7 +68,7 @@ describe('calculadora (sobre el index.html real)', () => {
     expect($('#peso-error').textContent).toBe('Introduce tu peso');
     expect($('#altura-error').textContent).toBe('Introduce tu altura');
     expect($('#peso').getAttribute('aria-invalid')).toBe('true');
-    expect($('#peso').getAttribute('aria-describedby')).toBe('peso-error');
+    expect($('#peso').getAttribute('aria-describedby')).toBe('peso-error combinacion-error');
     expect(document.activeElement).toBe($('#peso'));
     expect($('#resultado').hidden).toBe(true);
   });
@@ -95,6 +95,36 @@ describe('calculadora (sobre el index.html real)', () => {
     peso.dispatchEvent(new Event('input', { bubbles: true }));
     expect(peso.hasAttribute('aria-invalid')).toBe(false);
     expect($('#peso-error').textContent).toBe('');
+  });
+
+  it('combinación inverosímil → error común, ambos campos inválidos, foco en peso', () => {
+    calcular('2', '250');
+    expect($('#combinacion-error').textContent).toMatch(/no es realista/);
+    expect($('#peso').getAttribute('aria-invalid')).toBe('true');
+    expect($('#altura').getAttribute('aria-invalid')).toBe('true');
+    expect($('#peso-error').textContent).toBe('');
+    expect(document.activeElement).toBe($('#peso'));
+    expect($('#resultado').hidden).toBe(true);
+  });
+
+  it('al corregir un campo se limpia el error de combinación en ambos', () => {
+    calcular('2', '250');
+    const altura = $<HTMLInputElement>('#altura');
+    altura.value = '25';
+    altura.dispatchEvent(new Event('input', { bubbles: true }));
+    expect($('#combinacion-error').textContent).toBe('');
+    expect($('#peso').hasAttribute('aria-invalid')).toBe(false);
+    expect(altura.hasAttribute('aria-invalid')).toBe(false);
+  });
+
+  it('al corregir un campo se conserva el error propio del otro', () => {
+    calcular('', '');
+    const altura = $<HTMLInputElement>('#altura');
+    altura.value = '175';
+    altura.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(altura.hasAttribute('aria-invalid')).toBe(false);
+    expect($('#peso').getAttribute('aria-invalid')).toBe('true');
+    expect($('#peso-error').textContent).toBe('Introduce tu peso');
   });
 
   it('no envía ni guarda datos', () => {

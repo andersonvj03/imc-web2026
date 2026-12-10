@@ -9,6 +9,15 @@ export const LIMITES = {
   altura: { min: 50, max: 250 },
 } as const;
 
+/**
+ * IMC verosímil en una persona adulta. Fuera de este intervalo la combinación de
+ * peso y altura se considera un error de entrada (p. ej. 2 kg y 250 cm → 0,3).
+ */
+export const LIMITES_IMC = { min: 8, max: 100 } as const;
+
+export const MENSAJE_COMBINACION =
+  'Revisa los datos: la combinación de peso y altura no es realista para una persona adulta';
+
 /** IMC normal según la OMS: de 18,5 a 24,9. */
 const IMC_SALUDABLE = { min: 18.5, max: 24.9 } as const;
 
@@ -17,8 +26,11 @@ export const ESCALA = { min: 12, max: 45 } as const;
 
 export type Campo = 'peso' | 'altura';
 
+/** `combinacion`: cada campo es válido por separado, pero juntos dan un IMC imposible. */
+export type CampoError = Campo | 'combinacion';
+
 export interface ErrorValidacion {
-  campo: Campo;
+  campo: CampoError;
   mensaje: string;
 }
 
@@ -127,6 +139,9 @@ export function evaluar(entrada: EntradaTexto): Resultado<ImcResult, ErrorValida
   if (!medidas.ok) return medidas;
   const { pesoKg, alturaCm } = medidas.value;
   const imc = calcularImc(pesoKg, alturaCm);
+  if (imc < LIMITES_IMC.min || imc > LIMITES_IMC.max) {
+    return { ok: false, error: [{ campo: 'combinacion', mensaje: MENSAJE_COMBINACION }] };
+  }
   return {
     ok: true,
     value: { imc, categoria: clasificarImc(imc), rangoSaludable: rangoSaludable(alturaCm) },

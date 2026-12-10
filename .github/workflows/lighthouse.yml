@@ -1,0 +1,26 @@
+# Auditoría Lighthouse (perfil móvil por defecto) sobre el build de producción.
+# Se construye con base relativa para servir dist/ en la raíz del servidor de LHCI.
+name: Lighthouse
+
+on:
+  push:
+    branches: ['main']
+  pull_request:
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: 'npm'
+      - run: npm ci
+      - name: Build (base relativa)
+        run: npx vite build --base=./
+      - name: Lighthouse CI
+        uses: treosh/lighthouse-ci-action@12.6.2
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true

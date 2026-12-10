@@ -10,8 +10,61 @@
     <meta name="theme-color" content="#f6f1e9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#141a1c" media="(prefers-color-scheme: dark)" />
     <title>Calculadora de IMC — Índice de masa corporal</title>
+    <link rel="canonical" href="https://andersonvj03.github.io/imc-web2026/" />
+
+    <!-- Iconos -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Precarga de la fuente de titulares (subset latino); Vite la resuelve al mismo archivo que usa el CSS. -->
+    <link
+      rel="preload"
+      href="/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Open Graph / redes sociales -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="imc·web" />
+    <meta property="og:title" content="Calculadora de IMC — Índice de masa corporal" />
+    <meta
+      property="og:description"
+      content="Calcula tu IMC y entiende qué significa según la OMS. Gratis, al instante y sin enviar tus datos."
+    />
+    <meta property="og:url" content="https://andersonvj03.github.io/imc-web2026/" />
+    <meta property="og:image" content="https://andersonvj03.github.io/imc-web2026/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="imc·web: calculadora de IMC con la escala de categorías de la OMS"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MedicalWebPage",
+        "name": "Calculadora de IMC — Índice de masa corporal",
+        "url": "https://andersonvj03.github.io/imc-web2026/",
+        "inLanguage": "es",
+        "description": "Calculadora del índice de masa corporal (IMC) para personas adultas con la clasificación de la OMS, sus limitaciones y preguntas frecuentes. Contenido informativo: no sustituye el consejo médico.",
+        "about": { "@type": "MedicalCondition", "name": "Obesidad y sobrepeso" },
+        "audience": { "@type": "PeopleAudience", "suggestedMinAge": 18 },
+        "lastReviewed": "2026-12-10",
+        "citation": [
+          "https://www.who.int/es/news-room/fact-sheets/detail/obesity-and-overweight",
+          "https://medlineplus.gov/spanish/ency/article/007196.htm"
+        ]
+      }
+    </script>
   </head>
   <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
     <header class="site-header">
       <div class="contenedor">
         <a class="site-brand" href="./">imc<span>·</span>web</a>
@@ -19,7 +72,7 @@
       </div>
     </header>
 
-    <main id="contenido" class="contenedor">
+    <main id="contenido" class="contenedor" tabindex="-1">
       <div class="hero">
         <div class="hero-intro">
           <p class="eyebrow">Calculadora de IMC · Criterios OMS</p>
@@ -63,7 +116,7 @@
                     inputmode="decimal"
                     autocomplete="off"
                     placeholder="70,5"
-                    aria-describedby="peso-error"
+                    aria-describedby="peso-error combinacion-error"
                   />
                   <span class="unidad" aria-hidden="true">kg</span>
                 </div>
@@ -79,13 +132,15 @@
                     inputmode="decimal"
                     autocomplete="off"
                     placeholder="175"
-                    aria-describedby="altura-error"
+                    aria-describedby="altura-error combinacion-error"
                   />
                   <span class="unidad" aria-hidden="true">cm</span>
                 </div>
                 <p id="altura-error" class="campo-error"></p>
               </div>
             </div>
+
+            <p id="combinacion-error" class="campo-error"></p>
 
             <button type="submit" class="boton">
               Calcular IMC
@@ -172,10 +227,7 @@
           <section id="formula" class="seccion" tabindex="-1" aria-labelledby="formula-titulo">
             <h2 id="formula-titulo"><span class="seccion-num">02</span> Cómo se calcula</h2>
             <p>Se divide el peso en kilogramos entre la altura en metros elevada al cuadrado:</p>
-            <p
-              class="formula"
-              aria-label="IMC igual a peso en kilogramos dividido entre altura en metros al cuadrado"
-            >
+            <p class="formula">
               <span>IMC</span> = <span>peso (kg)</span> ÷ <span>altura (m)²</span>
             </p>
             <div class="ejemplo">

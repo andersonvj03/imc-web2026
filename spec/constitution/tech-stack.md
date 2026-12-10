@@ -53,6 +53,7 @@ Cómo está construido **imc-web** y las reglas que todo el código debe respeta
 
 - **Rango de peso saludable:** `18,5 × h²` a `24,9 × h²` (h en metros), mostrado en kg con 1 decimal.
 - **Validación de entradas:** peso entre **2 y 400 kg**, altura entre **50 y 250 cm**; números finitos, se acepta coma o punto decimal. Fuera de rango → error de validación con mensaje en español, nunca un IMC absurdo.
+- **IMC verosímil:** aunque cada campo sea válido, si el IMC resultante queda fuera de **8–100** se rechaza con un error de combinación (`campo: 'combinacion'`) que marca ambos campos.
 - **Tipos:** `ImcResult { imc: number; categoria: CategoriaId; rangoSaludable: { min: number; max: number } }`. Las funciones de dominio devuelven resultados tipados (`{ ok: true, value } | { ok: false, error }`) en lugar de lanzar excepciones para errores de usuario.
 
 ## Convenciones
